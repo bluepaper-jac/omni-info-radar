@@ -52,6 +52,9 @@ rss:
         - id: ars-technica
           name: Ars Technica
           url: https://feeds.arstechnica.com/arstechnica/index
+        - id: the-guardian-world
+          name: The Guardian World
+          url: https://www.theguardian.com/world/rss
     blogs:
       title: 大厂博客
       enabled: true
