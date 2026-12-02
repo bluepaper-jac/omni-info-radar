@@ -21,16 +21,16 @@ profile:
 
 repo_llm:
   enabled: true
-  base_url: https://www.dmxapi.cn/v1/chat/completions
+  base_url: https://www.dmxapi.cn/v1     # ← 治 404：去掉 /chat/completions
   model: "glm-5"
   verify_ssl: true
   timeout_seconds: 90
 
 rss:
   defaults:
-    max_items_per_source: 6
-    llm_candidates: 6
-    top_k: 3
+    max_items_per_source: 4
+    llm_candidates: 4
+    top_k: 2
     max_input_tokens: 10000
     token_encoding: cl100k_base
     max_analysis_workers: 10
@@ -38,88 +38,51 @@ rss:
     news:
       title: 科技新闻
       enabled: true
+      top_k: 3                          # ← 澎湃 3 条时讯
       prompt: repo_courier.prompts.news:build_messages
       sources:
-        - id: mit-technology-review
-          name: MIT Technology Review
-          url: https://www.technologyreview.com/feed/
-        - id: the-verge
-          name: The Verge
-          url: https://www.theverge.com/rss/index.xml
-        - id: wired
-          name: WIRED
-          url: https://www.wired.com/feed/rss
-        - id: ars-technica
-          name: Ars Technica
-          url: https://feeds.arstechnica.com/arstechnica/index
+        - id: thepaper
+          name: 澎湃新闻
+          url: https://rsshub.app/thepaper/featured
+
+    guardian:
+      title: The Guardian
+      enabled: true
+      top_k: 1                          # ← 卫报严格 1 篇，练英文
+      prompt: repo_courier.prompts.news:build_messages
+      sources:
         - id: the-guardian-world
           name: The Guardian World
           url: https://www.theguardian.com/world/rss
+
     blogs:
       title: 大厂博客
-      enabled: true
+      enabled: false
       prompt: repo_courier.prompts.blogs:build_messages
-      sources:
-        - id: openai
-          name: OpenAI News
-          url: https://openai.com/news/rss.xml
-        - id: google-deepmind
-          name: Google DeepMind
-          url: https://deepmind.google/blog/rss.xml
-        - id: google-ai
-          name: Google AI
-          url: https://blog.google/innovation-and-ai/technology/ai/rss/
-        - id: hugging-face
-          name: Hugging Face Blog
-          url: https://huggingface.co/blog/feed.xml
+      sources: []
+
     academic:
       title: 学术论文
-      enabled: true
+      enabled: false
       prompt: repo_courier.prompts.academic:build_messages
-      sources:
-        - id: arxiv-ai
-          name: arXiv AI · NLP · CV · ML
-          url: https://rss.arxiv.org/rss/cs.AI+cs.CL+cs.CV+cs.LG
+      sources: []
+
     products:
       title: AI产品更新
-      enabled: true
+      enabled: false
       prompt: repo_courier.prompts.products:build_messages
-      sources:
-        - id: gemini-cli
-          name: Gemini CLI Releases
-          url: https://github.com/google-gemini/gemini-cli/releases.atom
-        - id: openai-codex
-          name: OpenAI Codex Releases
-          url: https://github.com/openai/codex/releases.atom
-        - id: claude-code
-          name: Claude Code Releases
-          url: https://github.com/anthropics/claude-code/releases.atom
-        - id: openclaw
-          name: OpenClaw Releases
-          url: https://github.com/openclaw/openclaw/releases.atom
+      sources: []
+
     security:
       title: 安全资讯
-      enabled: true
+      enabled: false
       prompt: repo_courier.prompts.security:build_messages
-      sources:
-        - id: krebs-on-security
-          name: Krebs on Security
-          url: https://krebsonsecurity.com/feed/
-        - id: the-hacker-news
-          name: The Hacker News
-          url: https://feeds.feedburner.com/TheHackersNews
-        - id: google-security
-          name: Google Online Security Blog
-          url: https://feeds.feedburner.com/GoogleOnlineSecurityBlog
-        - id: anquanke
-          name: 安全客
-          url: https://api.anquanke.com/data/v1/rss
+      sources: []
 
 wechat:
   enabled: true
   title: 微信公众号
   api_base_url: https://down.mptext.top/api/public/v1
-  # 直读微信 HTML 失败后，是否调用 mptext 正文下载 API；免费账号建议保持关闭
   content_api_fallback_enabled: false
   verify_ssl: false
   content_max_chars: 5000
@@ -150,5 +113,3 @@ report:
 
 push:
   enabled: true
-  # 邮箱 SMTP 推送通过环境变量配置（见 .env.example）：
-  # EMAIL_SMTP_HOST / EMAIL_SMTP_PORT / EMAIL_USERNAME / EMAIL_AUTH_CODE / EMAIL_TO / EMAIL_USE_SSL
