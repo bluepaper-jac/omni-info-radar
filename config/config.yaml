@@ -43,7 +43,7 @@ rss:
       sources:
         - id: thepaper
           name: 澎湃新闻
-          url: https://rsshub.app/thepaper/featured
+          url: https://feedx.net/rss/thepaper.xml
 
     guardian:
       title: The Guardian
