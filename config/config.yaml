@@ -9,19 +9,30 @@ github:
 
 profile:
   interests:
+    - "llm app"
     - agent
-    - llm
     - mcp
-    - ai
+    - rag
+    - chatbot
+    - "ai workflow"
+    - copilot
+    - 大模型
+    - "prompt engineering"
   exclude_keywords:
     - awesome list
+    - awesome-
     - interview
-    - tutorial collection
+    - tutorial
+    - collection
+    - 教程
+    - 面试
+    - 课程
+    - roadmap
   daily_picks: 3
 
 repo_llm:
   enabled: true
-  base_url: https://www.dmxapi.cn/v1     # ← 治 404：去掉 /chat/completions
+  base_url: https://www.dmxapi.cn/v1
   model: "glm-5"
   verify_ssl: true
   timeout_seconds: 90
@@ -36,24 +47,39 @@ rss:
     max_analysis_workers: 10
   channels:
     news:
-      title: 科技新闻
+      title: 热点时讯
       enabled: true
-      top_k: 3                          # ← 澎湃 3 条时讯
+      top_k: 3
       prompt: repo_courier.prompts.news:build_messages
       sources:
+        - id: hackernews
+          name: Hacker News 热榜
+          url: https://hnrss.org/frontpage
         - id: thepaper
           name: 澎湃新闻
           url: https://feedx.net/rss/thepaper.xml
+        - id: 36kr
+          name: 36氪
+          url: https://36kr.com/feed
+        - id: solidot
+          name: Solidot 奇客
+          url: https://www.solidot.org/index.rss
 
-    guardian:
-      title: The Guardian
+    english:
+      title: English Reading (CET 主题)
       enabled: true
-      top_k: 1                          # ← 卫报严格 1 篇，练英文
+      top_k: 1
       prompt: repo_courier.prompts.news:build_messages
       sources:
-        - id: the-guardian-world
-          name: The Guardian World
-          url: https://www.theguardian.com/world/rss
+        - id: guardian-education
+          name: The Guardian · Education
+          url: https://www.theguardian.com/education/rss
+        - id: guardian-tech
+          name: The Guardian · Technology
+          url: https://www.theguardian.com/uk/technology/rss
+        - id: guardian-money
+          name: The Guardian · Money
+          url: https://www.theguardian.com/money/rss
 
     blogs:
       title: 大厂博客
@@ -80,26 +106,14 @@ rss:
       sources: []
 
 wechat:
-  enabled: true
+  enabled: false
   title: 微信公众号
   api_base_url: https://down.mptext.top/api/public/v1
   content_api_fallback_enabled: false
   verify_ssl: false
   content_max_chars: 5000
   prompt: repo_courier.prompts.wechat:build_messages
-  accounts:
-    - name: 机器之心
-      fakeid: MzA3MzI4MjgzMw==
-    - name: 量子位
-      fakeid: MzIzNjc1NzUzMw==
-    - name: 新智元
-      fakeid: MzI3MTA0MTk1MA==
-    - name: 阿里云开发者
-      fakeid: MzIzOTU0NTQ0MA==
-    - name: 腾讯云开发者
-      fakeid: MzI2NDU4OTExOQ==
-    - name: Datawhale
-      fakeid: MzIyNjM2MzQyNg==
+  accounts: []
 
 report:
   output_dir: reports
